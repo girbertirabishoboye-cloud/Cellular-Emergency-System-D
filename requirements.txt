@@ -1,0 +1,11 @@
+fastapi>=0.110
+uvicorn[standard]>=0.27
+pydantic>=2.6
+python-dotenv>=1.0
+streamlit>=1.36
+pandas>=2.0
+requests>=2.31
+folium>=0.16
+streamlit-folium>=0.22
+streamlit-autorefresh>=1.0
+plotly>=5.20
