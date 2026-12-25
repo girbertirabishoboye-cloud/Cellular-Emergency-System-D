@@ -10,7 +10,9 @@ from dotenv import load_dotenv
 load_dotenv()
 
 DB_PATH = os.getenv("DATABASE_PATH", "emergency_system.db")
-API_KEY = os.getenv("API_KEY", "change-this-to-a-long-random-secret")
+API_KEY = os.getenv("API_KEY", "").strip()
+if len(API_KEY) < 32:
+    raise RuntimeError("API_KEY is missing or too short. Set a unique random secret (at least 32 characters) in your local .env file.")
 
 app = FastAPI(title="Cellular Emergency System API", version="1.0.0")
 
