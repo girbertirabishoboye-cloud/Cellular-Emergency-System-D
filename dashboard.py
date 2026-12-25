@@ -20,7 +20,7 @@ st.set_page_config(
 )
 
 API_BASE = os.getenv("API_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
-API_KEY = os.getenv("API_KEY", "change-this-to-a-long-random-secret")
+API_KEY = os.getenv("API_KEY", "").strip()
 HEADERS = {"X-API-Key": API_KEY}
 
 # ---------- Visual system ----------
