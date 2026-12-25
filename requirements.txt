@@ -1,9 +1,0 @@
-fastapi
-uvicorn[standard]
-streamlit
-requests
-pandas
-streamlit-folium
-folium
-streamlit-autorefresh
-python-dotenv
