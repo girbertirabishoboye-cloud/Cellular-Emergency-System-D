@@ -1,0 +1,25 @@
+name: Project checks
+
+on:
+  push:
+    branches: ["main", "security/dashboard-development"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  python-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile Python modules
+        run: python -m compileall -q backend.py dashboard.py
+      - name: Check secret files are not tracked
+        run: |
+          test ! -f .env
+          test ! -f secrets.h
+          grep -q '^secrets.h$' .gitignore
