@@ -3,6 +3,7 @@
 #include <math.h>
 #include <WiFi.h>
 #include <HTTPClient.h>
+#include "secrets.h"
 
 // =====================================================
 // ESP32 + SIM800A + NEO-6M
@@ -33,10 +34,11 @@ TinyGPSPlus gps;
 // Put the ESP32 and Kali laptop on the SAME Wi-Fi/LAN.
 // Find Kali's LAN address with: hostname -I
 // Do not use 127.0.0.1 here: that would refer to the ESP32 itself.
-const char* WIFI_SSID = "YOUR_WIFI_NAME";
-const char* WIFI_PASSWORD = "YOUR_WIFI_PASSWORD";
-const char* API_BASE_URL = "http://192.168.1.100:8000"; // CHANGE to Kali LAN IP
-const char* API_KEY = "1t053m3Q04Isfkb1a13YtL2hS-0cDR41NZ4-t2V5124I4ILE";
+// Keep secrets.h on your computer only; it is excluded from Git.
+const char* WIFI_SSID = CES_WIFI_SSID;
+const char* WIFI_PASSWORD = CES_WIFI_PASSWORD;
+const char* API_BASE_URL = CES_API_BASE_URL;
+const char* API_KEY = CES_API_KEY;
 const char* DEVICE_ID = "ESP32-01";
 
 const unsigned long WIFI_RETRY_INTERVAL_MS = 15000;
